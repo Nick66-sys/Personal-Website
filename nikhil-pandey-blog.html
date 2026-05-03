@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Pandey — Thoughts & Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --ink-soft: #4a3f2f;
+    --ink-muted: #8c7d6a;
+    --paper: #faf8f3;
+    --paper-warm: #f3efe6;
+    --paper-card: #ffffff;
+    --accent: #c8502a;
+    --accent-soft: #f4ebe5;
+    --accent-mid: #e07a54;
+    --gold: #b5890c;
+    --border: #e2dbd0;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent-mid); font-style: italic; }
+
+  nav { display: flex; gap: 1.5rem; align-items: center; }
+
+  nav a {
+    color: #c8bfb0;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover, nav a.active { color: var(--paper); }
+
+  .nav-write {
+    background: var(--accent);
+    color: var(--paper) !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-write:hover { background: var(--accent-mid) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 2rem 4.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 120%, #c8502a22 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em { color: var(--accent-mid); font-style: italic; }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: #c8bfb0;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid #2e2820;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--paper);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .section-link {
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── FEATURED POST ── */
+  .post-featured {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .post-featured:hover { box-shadow: 0 8px 32px rgba(26,18,8,0.1); }
+
+  .post-featured-img {
+    height: 260px;
+    background: linear-gradient(135deg, #1a1208 0%, #3d2b1a 50%, #c8502a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 4rem;
+    color: rgba(255,255,255,0.15);
+    font-style: italic;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .post-featured-img::after {
+    content: attr(data-emoji);
+    font-style: normal;
+    font-size: 3rem;
+    opacity: 0.7;
+    position: absolute;
+  }
+
+  .post-featured-body { padding: 1.8rem 2rem 2rem; }
+
+  .post-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .post-featured-body h2 {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .post-featured-body p {
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .post-meta-sep { opacity: 0.4; }
+
+  /* ── POST GRID ── */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .post-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.4rem 1.5rem;
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 4px 16px rgba(26,18,8,0.08);
+    border-color: #c8bfb0;
+  }
+
+  .post-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 3px 0 0 3px;
+    transform: scaleY(0);
+    transition: transform 0.2s;
+  }
+
+  .post-card:hover::before { transform: scaleY(1); }
+
+  .post-card h3 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+
+  .post-card p {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+  .sidebar-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.5rem;
+  }
+
+  .sidebar-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── ABOUT CARD ── */
+  .about-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a1208, #c8502a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 1rem;
+  }
+
+  .about-name {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .about-tagline {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .about-bio {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+  .about-link {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .about-link:hover { background: var(--accent); color: var(--paper); }
+
+  /* ── PROGRESS TRACKER ── */
+  .progress-item {
+    margin-bottom: 1.2rem;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .progress-name { font-weight: 500; }
+  .progress-pct { color: var(--accent); font-weight: 500; }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--paper-warm);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ── TAGS ── */
+  .tags-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag-pill {
+    font-size: 0.75rem;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .tag-pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ── WRITE MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,18,8,0.75);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--paper-card);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.2rem; right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    line-height: 1;
+  }
+
+  .modal h2 {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .modal-sub {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .field { margin-bottom: 1.3rem; }
+
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .field input, .field textarea, .field select {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 0.97rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.65rem 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--accent);
+  }
+
+  .field textarea { min-height: 180px; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--paper);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.75rem 2rem;
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent-mid); }
+
+  /* ── POST VIEW ── */
+  .post-view { display: none; }
+  .post-view.open { display: block; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  .post-view-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .post-view-body {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .post-view-body p { margin-bottom: 1.4rem; }
+
+  /* ── NOTIFICATION ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.9rem 1.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    z-index: 9999;
+    transform: translateY(120%);
+    transition: transform 0.3s ease;
+    border-left: 3px solid var(--accent);
+  }
+
+  .toast.show { transform: translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #8c7d6a;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    margin-top: 4rem;
+    font-size: 0.82rem;
+  }
+
+  footer strong { color: var(--paper); font-weight: 500; }
+  footer .accent { color: var(--accent-mid); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    main { grid-template-columns: 1fr; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    nav a:not(.nav-write) { display: none; }
+  }
+
+  .fade-in {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showHome()">Nikhil <span>Pandey</span></a>
+    <nav>
+      <a href="#" class="active" onclick="showHome()">Home</a>
+      <a href="#" onclick="scrollToSection('progress-section')">Progress</a>
+      <a href="#" onclick="scrollToSection('about-section')">About</a>
+      <a href="#" class="nav-write" onclick="openModal()">+ Write</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div class="hero-label">Personal Journal &amp; Growth Log</div>
+  <h1>Thoughts, Lessons,<br>&amp; <em>Raw Progress</em></h1>
+  <p>A witness to every stumble, every breakthrough, every idea worth keeping. Written honestly, lived daily.</p>
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num" id="post-count">0</span>
+      <span class="stat-label">Posts</span>
+    </div>
+    <div>
+      <span class="stat-num" id="day-count">1</span>
+      <span class="stat-label">Days Writing</span>
+    </div>
+    <div>
+      <span class="stat-num" id="tag-count">0</span>
+      <span class="stat-label">Topics</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main-content">
+  <!-- LEFT: POSTS -->
+  <div>
+    <!-- HOME VIEW -->
+    <div id="home-view">
+      <div class="section-head">
+        <h2 class="section-title">Latest Entries</h2>
+        <a href="#" class="section-link" onclick="openModal()">Write New →</a>
+      </div>
+
+      <div id="featured-container"></div>
+
+      <div class="section-head" style="margin-top: 2.5rem;">
+        <h2 class="section-title">More Thoughts</h2>
+      </div>
+
+      <div class="posts-grid" id="posts-grid"></div>
+
+      <div id="empty-state" style="text-align:center; padding: 3rem 1rem; display: none;">
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">✍️</div>
+        <p style="font-family: var(--serif); font-size: 1.3rem; margin-bottom: 0.5rem;">No entries yet.</p>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Start writing your first thought.</p>
+        <button class="btn-primary" onclick="openModal()">Write First Post</button>
+      </div>
+    </div>
+
+    <!-- POST VIEW -->
+    <div id="post-view" class="post-view">
+      <button class="back-link" onclick="showHome()">← Back to all posts</button>
+      <div class="post-tag" id="pv-tag"></div>
+      <h1 class="post-view-title" id="pv-title"></h1>
+      <div class="post-meta" style="margin-bottom: 2rem;" id="pv-meta"></div>
+      <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 2rem;">
+      <div class="post-view-body" id="pv-body"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- ABOUT -->
+    <div class="sidebar-card" id="about-section">
+      <div class="sidebar-title">About</div>
+      <div class="about-avatar">NP</div>
+      <div class="about-name">Nikhil Pandey</div>
+      <div class="about-tagline">Writer · Thinker · In Progress</div>
+      <p class="about-bio">This is my space to think out loud, track my growth, and leave a trail for future me. No filters, no polish — just honest reflection.</p>
+      <div class="about-links">
+        <a href="#" class="about-link">Twitter</a>
+        <a href="#" class="about-link">GitHub</a>
+        <a href="#" class="about-link">Email</a>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="sidebar-card" id="progress-section">
+      <div class="sidebar-title">🎯 My Progress</div>
+      <div id="progress-bars">
+        <div class="progress-item">
+          <div class="progress-label">
+            <span class="progress-name">Consistency</span>
+            <span class="progress-pct" id="prog-consistency">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="bar-consistency" style="width: 0%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label">
+            <span class="progress-name">Depth of Thought</span>
+            <span class="progress-pct" id="prog-depth">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="bar-depth" style="width: 0%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label">
+            <span class="progress-name">Topics Explored</span>
+            <span class="progress-pct" id="prog-topics">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="bar-topics" style="width: 0%"></div></div>
+        </div>
+      </div>
+      <p style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 1rem; font-style: italic;">Updated as you write more ✦</p>
+    </div>
+
+    <!-- TAGS -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">Topics</div>
+      <div class="tags-cloud" id="tags-cloud">
+        <span style="font-size: 0.82rem; color: var(--ink-muted); font-style: italic;">Tags appear as you write...</span>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong>Nikhil Pandey</strong> &mdash; thoughts put to page since <span class="accent" id="since-year"></span><br>
+    <span style="margin-top: 0.4rem; display: block;">Every word is a witness. Keep going.</span>
+  </p>
+</footer>
+
+<!-- WRITE MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>New Entry</h2>
+    <p class="modal-sub">Write what's on your mind. No rules.</p>
+
+    <div class="field">
+      <label>Title</label>
+      <input type="text" id="post-title" placeholder="What happened? What are you thinking?" />
+    </div>
+
+    <div class="field">
+      <label>Category</label>
+      <select id="post-category">
+        <option value="Reflection">Reflection</option>
+        <option value="Progress">Progress</option>
+        <option value="Idea">Idea</option>
+        <option value="Learning">Learning</option>
+        <option value="Life">Life</option>
+        <option value="Build">Build</option>
+        <option value="Raw">Raw Thought</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Your Thoughts</label>
+      <textarea id="post-body" placeholder="Pour it all out here. No editing needed. This is your raw journal."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Tags (comma separated)</label>
+      <input type="text" id="post-tags" placeholder="e.g. habits, morning, coding" />
+    </div>
+
+    <button class="btn-primary" onclick="submitPost()">Publish Entry →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let posts = JSON.parse(localStorage.getItem('np_posts') || '[]');
+
+  function save() { localStorage.setItem('np_posts', JSON.stringify(posts)); }
+
+  function formatDate(iso) {
+    return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function excerpt(text, len) {
+    return text.length > len ? text.slice(0, len).trim() + '…' : text;
+  }
+
+  function readTime(text) {
+    const wpm = 200;
+    const words = text.trim().split(/\s+/).length;
+    return Math.max(1, Math.round(words / wpm)) + ' min read';
+  }
+
+  const emojis = { Reflection: '🪞', Progress: '🚀', Idea: '💡', Learning: '📚', Life: '🌿', Build: '🔨', Raw: '📝' };
+
+  function renderHome() {
+    const fc = document.getElementById('featured-container');
+    const pg = document.getElementById('posts-grid');
+    const es = document.getElementById('empty-state');
+
+    fc.innerHTML = '';
+    pg.innerHTML = '';
+
+    if (posts.length === 0) {
+      es.style.display = 'block';
+      return;
+    }
+    es.style.display = 'none';
+
+    const [latest, ...rest] = [...posts].reverse();
+
+    // Featured
+    fc.innerHTML = `
+      <div class="post-featured fade-in" onclick="openPost('${latest.id}')">
+        <div class="post-featured-img" data-emoji="${emojis[latest.category] || '📝'}"></div>
+        <div class="post-featured-body">
+          <span class="post-tag">${latest.category}</span>
+          <h2>${latest.title}</h2>
+          <p>${excerpt(latest.body, 180)}</p>
+          <div class="post-meta">
+            <span>${formatDate(latest.date)}</span>
+            <span class="post-meta-sep">·</span>
+            <span>${readTime(latest.body)}</span>
+          </div>
+        </div>
+      </div>`;
+
+    // Grid
+    const gridPosts = rest.slice(0, 6);
+    if (gridPosts.length === 0) {
+      pg.parentElement.style.display = 'none';
+    } else {
+      pg.parentElement.style.display = 'block';
+      pg.innerHTML = gridPosts.map(p => `
+        <div class="post-card fade-in" onclick="openPost('${p.id}')">
+          <span class="post-tag">${p.category}</span>
+          <h3>${p.title}</h3>
+          <p>${excerpt(p.body, 100)}</p>
+          <div class="post-meta">
+            <span>${formatDate(p.date)}</span>
+            <span class="post-meta-sep">·</span>
+            <span>${readTime(p.body)}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    updateStats();
+    updateProgress();
+    updateTags();
+  }
+
+  function openPost(id) {
+    const p = posts.find(x => x.id === id);
+    if (!p) return;
+
+    document.getElementById('pv-tag').textContent = p.category;
+    document.getElementById('pv-title').textContent = p.title;
+    document.getElementById('pv-meta').innerHTML = `<span>${formatDate(p.date)}</span><span class="post-meta-sep">·</span><span>${readTime(p.body)}</span>`;
+    document.getElementById('pv-body').innerHTML = p.body.split('\n\n').map(para => `<p>${para}</p>`).join('');
+
+    document.getElementById('home-view').style.display = 'none';
+    const pv = document.getElementById('post-view');
+    pv.classList.add('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showHome() {
+    document.getElementById('home-view').style.display = 'block';
+    document.getElementById('post-view').classList.remove('open');
+    renderHome();
+    return false;
+  }
+
+  function updateStats() {
+    document.getElementById('post-count').textContent = posts.length;
+    const tags = new Set(posts.flatMap(p => p.tags));
+    document.getElementById('tag-count').textContent = tags.size;
+
+    if (posts.length > 0) {
+      const first = new Date(posts[0].date);
+      const days = Math.ceil((Date.now() - first) / 86400000) + 1;
+      document.getElementById('day-count').textContent = days;
+    }
+  }
+
+  function updateProgress() {
+    const n = posts.length;
+    const consistency = Math.min(100, Math.round((n / 30) * 100));
+    const avgLen = n > 0 ? posts.reduce((s, p) => s + p.body.split(' ').length, 0) / n : 0;
+    const depth = Math.min(100, Math.round((avgLen / 500) * 100));
+    const tags = new Set(posts.flatMap(p => p.tags));
+    const topics = Math.min(100, Math.round((tags.size / 10) * 100));
+
+    const set = (id, pct) => {
+      document.getElementById('prog-' + id).textContent = pct + '%';
+      document.getElementById('bar-' + id).style.width = pct + '%';
+    };
+    set('consistency', consistency);
+    set('depth', depth);
+    set('topics', topics);
+  }
+
+  function updateTags() {
+    const tagMap = {};
+    posts.forEach(p => p.tags.forEach(t => { tagMap[t] = (tagMap[t] || 0) + 1; }));
+    const tc = document.getElementById('tags-cloud');
+    const keys = Object.keys(tagMap);
+    if (keys.length === 0) {
+      tc.innerHTML = '<span style="font-size: 0.82rem; color: var(--ink-muted); font-style: italic;">Tags appear as you write...</span>';
+    } else {
+      tc.innerHTML = keys.map(t => `<span class="tag-pill">${t} <span style="opacity:0.5; font-size:0.7em">${tagMap[t]}</span></span>`).join('');
+    }
+  }
+
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    setTimeout(() => document.getElementById('post-title').focus(), 100);
+  }
+
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function submitPost() {
+    const title = document.getElementById('post-title').value.trim();
+    const body = document.getElementById('post-body').value.trim();
+    const category = document.getElementById('post-category').value;
+    const rawTags = document.getElementById('post-tags').value;
+    const tags = rawTags.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+
+    if (!title || !body) {
+      showToast('Please fill in a title and your thoughts!');
+      return;
+    }
+
+    const post = {
+      id: Date.now().toString(),
+      title,
+      body,
+      category,
+      tags,
+      date: new Date().toISOString()
+    };
+
+    posts.push(post);
+    save();
+
+    document.getElementById('post-title').value = '';
+    document.getElementById('post-body').value = '';
+    document.getElementById('post-tags').value = '';
+
+    closeModal();
+    showHome();
+    showToast('Entry published. Witness recorded. ✦');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Init
+  document.getElementById('since-year').textContent = new Date().getFullYear();
+  renderHome();
+
+  // Demo posts if empty first load
+  if (posts.length === 0) {
+    posts = [
+      {
+        id: '1',
+        title: 'Day One: Why I'm Starting This',
+        body: 'I've been thinking about this for a while. The idea of having a place where I can be completely honest — no audience pressure, no performance — just raw thought on paper (well, screen).\n\nSo here it is. Nikhil Pandey, thinking out loud. I don't know what this will become. That's kind of the point. I want witnesses for my progress. Not fans, not followers — just a record that I showed up.\n\nToday felt like a beginning. Let's see where this goes.',
+        category: 'Reflection',
+        tags: ['start', 'beginnings', 'why'],
+        date: new Date().toISOString()
+      }
+    ];
+    save();
+    renderHome();
+  }
+</script>
+</body>
+</html>
